@@ -1,6 +1,5 @@
 # License
 
-**funnum.sty**  
 Copyright (c) 2026 Isac D. Hausmann
 
 This work may be distributed and/or modified under the conditions
@@ -10,21 +9,35 @@ license or (at your option) any later version.
 The latest version of this license is available at:
 https://www.latex-project.org/lppl.txt
 
-This work has the LPPL maintenance status **`maintained`**.
+This work has the LPPL maintenance status `maintained`.
 
-The Current Maintainer of this work is **Isac D. Hausmann**.
+The Current Maintainer of this work is Isac D. Hausmann.
 
 ## Files Covered by This License
 
-This work consists of the following files:
+This work consists of the following source files:
+
+- `funnum.dtx`
+- `funnum.ins`
+- `funnum-documentation.tex`
+- `MWE.tex`
+- `README.md`
+- `LICENSE.md`
+
+And the following derived files:
 
 - `funnum.sty`
 - `funnum-keys.sty`
 - `funnum-registers.sty`
 - `funnum-atom.sty`
 - `funnum-dna.sty`
-- `funnum-documentation.tex`
 - `funnum-documentation.pdf`
-- `MWE.tex`
 - `MWE.pdf`
-- `README.md`
+
+The derived package files are generated from `funnum.dtx`
+using `funnum.ins`.
+
+The documentation and example PDF files are generated from
+their corresponding LaTeX source files.
+
+All files listed above are distributed under the same license.
