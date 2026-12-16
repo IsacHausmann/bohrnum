@@ -1,13 +1,28 @@
 \documentclass{article}
-\usepackage{bohrnum}
+\usepackage[auto,shade]{funnum}
 
 \begin{document}
 \null\clearpage
-\bohrnumset{disp name}
+\Funnumsetup{disp name=true}
 \null\clearpage
-\bohrnumset{disp name=false}
+\Funnumsetup{disp name=false}
 \renewcommand{\thepage}{\Roman{page}}
 \null\clearpage
 \renewcommand{\thepage}{\roman{page}}
+\null\clearpage
+\Funnumsetup{style=dna}
+\renewcommand{\thepage}{\arabic{page}}
+\null\clearpage
+\Funnumsetup{%
+theme=classic,
+shadow =true}
+\null\clearpage
+\Funnumsetup{%
+theme=modern,
+shade = false,}
+\null\clearpage
+\Funnumsetup{theme=print, rna rendering = true, shadow = false,}
+\null\clearpage\FunnumResetStrandA
+\Funnumsetup{theme = classic, shade = false}
 \null\clearpage
 \end{document}
