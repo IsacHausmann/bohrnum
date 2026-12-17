@@ -1,0 +1,226 @@
+\documentclass{article}
+
+\usepackage[letterpaper,top=2cm,bottom=2cm,left=2.5cm,right=2.5cm,marginparwidth=1.75cm]{geometry}
+\usepackage{graphicx}
+\usepackage{longtable}
+\usepackage{funnum}
+\FunnumAutofalse
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage{titlesec}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1em}
+
+\titlespacing{\section}{0pt}{14pt}{7pt}
+\titlespacing{\subsection}{0pt}{11pt}{1pt}
+
+\newcommand{\option}[1]{\texttt{#1}}
+
+\begin{document}
+\begin{titlepage}
+    \centering
+
+    \vspace*{3cm}
+
+    {\Huge \texttt Funnum\par}
+
+    \vspace{0.5cm}
+
+    {\Large Fun page "numbering" for \LaTeX\par}
+
+    \vspace{2cm}
+
+    {\Large Package Documentation\par}
+
+    \vspace{1cm}
+
+    {\large Version 0.2\par}
+    {\large December 2026\par}
+
+    \vfill
+
+    {\Large Isac D. Hausmann\par}
+
+    \vspace{1cm}
+
+    {\small
+    Licensed under the LaTeX Project Public License\\
+    version 1.3c or later.\par}
+
+\end{titlepage}
+\thispagestyle{empty}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Documentation/uses/options
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{License}
+funnum.sty
+Copyright 2026 Isac D. Hausmann
+
+This work may be distributed and/or modified under the conditions of the LaTeX Project Public License, either version 1.3c of this license or (at your option) any later version.
+
+The latest version of this license is available at https://www.latex-project.org/lppl.txt
+
+This work has the LPPL maintenance status `maintained'.
+
+The Current Maintainer of this work is Isac D. Hausmann.
+
+This work consists of the files:
+\begin{itemize}
+\item  funnum.ins
+\item  funnum.dtx
+\item  funnum.sty
+\item  funnum-keys.sty
+\item  funnum-registers.sty
+\item  funnum-atom.sty
+\item  funnum-dna.sty
+\item  funnum-documentation.tex
+\item  funnum-documentation.pdf
+\item  MWE.tex
+\item  MWE.pdf
+\item  README.md
+\end{itemize}
+
+\newpage\setcounter{page}{1}\Funnum\section{Introduction}
+The funnum package provides a framework for alternative page numbering schemes in LaTeX. Instead of displaying page numbers solely as plain numerals, funnum allows pages to be represented using configurable visual styles. The package currently includes a Bohr-model atomic representation and a DNA-inspired numbering system, with additional styles planned for future releases.
+
+The goal of the package is to make page numbering more engaging while preserving readability and compatibility with academic and professional documents. Styles are designed to remain compact enough for use in page corners and margins, making them suitable for reports, theses, educational material, laboratory notebooks, and other technical documents.
+
+Each numbering style may represent either the page number itself or the relative progress through a document. A common interface allows users to switch between styles through package options without changing document content.
+
+Extensive customization options are available for positioning, scaling, colors, labels, and rendering behaviour. Advanced users may also extend existing numbering systems or define entirely new visual styles using the internal rendering framework.\newpage
+
+\section{Installation and Quick Start}
+Place \texttt{funnum.sty} and all four supporting \texttt{.sty} files in the
+same directory as your document or somewhere on the \TeX\ input path.
+
+\begin{verbatim}
+\usepackage[style=bohr,auto=true]{funnum}
+\end{verbatim}
+Or choose DNA numbering:
+\begin{verbatim}
+\usepackage[style=dna,auto=true,theme=classic,shadow=true]{funnum}
+\end{verbatim}
+Without \texttt{auto=true}, activate the page overlay explicitly after
+loading the package:
+\begin{verbatim}
+\usepackage[style=dna]{funnum}
+...
+\begin{document}
+\Funnum
+...
+\end{document}
+\end{verbatim}
+Both \verb|\Funnum| and \texttt{auto=true} set the page style to \texttt{empty}, suppressing the standard page number. Use one activation method to avoid registering multiple overlays.
+
+\section{Configuration}
+Keys may be supplied as package options or changed later:
+\begin{verbatim}
+\Funnumsetup{style=dna,theme=modern,shade=true}
+\end{verbatim}
+Separate keys with \emph{commas}, not periods. The \texttt{style} key selects the renderer; the \texttt{theme} key sets DNA colors. Local overrides can be passed to \verb|\FunnumPos| and to the renderers.
+
+\subsection{Shared keys}
+\begin{longtable}{@{}llp{8cm}@{}}
+\textbf{Key}&\textbf{Default}&\textbf{Meaning}\\\hline
+\option{style}&\option{bohr}&Renderer: \option{bohr} or \option{dna}.\\
+\option{auto}&\option{false}&Register page numbering during package loading.\\
+\option{corner}&\option{south east}&TikZ anchor of the page for positioning.\\
+\option{xshift}&\option{-.6in}&Horizontal offset from the selected corner.\\
+\option{yshift}&\option{.6in}&Vertical offset from the selected corner.\\
+\option{scale}&\option{1}&Scale the illustration.\\
+\option{font}&\texttt{scriptsize, bfseries}&Font used for the central label.\\
+\option{pages}&\option{0}&Stored manual page-count setting (failsafe in case of error loading percentage based numbering).\\
+\end{longtable}
+
+\subsection{Bohr-style keys}
+\begin{longtable}{@{}llp{8cm}@{}}
+\textbf{Key}&\textbf{Default}&\textbf{Meaning}\\\hline
+\option{disp name}&\option{false}&Display the chemical element symbol rather than the supplied page label.\\
+\option{empty shells}&\option{0}&Number of additional background shells.\\
+\option{electron scale}&\option{1}&Relative size of electron markers.\\
+\option{rscale}&\option{0.6}&Radius scaling.\\
+\option{dis}&\option{3}&Divisor controlling spacing between shells.\\
+\option{offset}&\option{0.3}&Radial offset for shell circles.\\
+\option{empty color}&\option{lightgray}&Color of empty shells.\\
+\option{filled color}&\option{black}&Color of occupied shells.\\
+\option{electron color}&\option{black}&Color of electrons.\\
+\end{longtable}
+The Bohr renderer fills electronic shells using the Aufbau sequence and applies selected configuration exceptions. Its physical analogy is illustrative rather than a scale model of an atom.
+
+\subsection{DNA-style keys}
+\begin{longtable}{@{}llp{8cm}@{}}
+\textbf{Key}&\textbf{Default}&\textbf{Meaning}\\\hline
+\option{dna dis}&\option{0.7}&Base radial distance of the helix from the center.\\
+\option{lobe number}&\option{5}&Controls the number of sinusoidal lobes around the circle.\\
+\option{amplitude}&\option{0.11}&Radial sinusoidal amplitude.\\
+\option{strand color a}&\option{blue}&Color of the first backbone.\\
+\option{strand color b}&\option{red}&Color of the second backbone.\\
+\option{basepair color a}&\option{purple}&Color of one half of each base-pair rib.\\
+\option{basepair color b}&\option{purple}&Color of the other half of each rib.\\
+\option{shade}&\option{false}&Alternate rib shading for depth.\\
+\option{in out}&\option{1}&Select the rib shading orientation.\\
+\option{on off}&\option{true}&Show or hide the central numeric label.\\
+\option{shadow}&\option{false}&Draw a complete, muted helix behind the progress indicator.\\
+\option{full render}&\option{false}&Draw a full helix on every page rather than only the completed fraction.\\
+\option{rna rendering}&\option{false}&Draw the first strand during the first half of progress and the second during the second half.\\
+\option{theme}&not set&Apply one of the color presets below.\\
+\end{longtable}
+
+\subsection{DNA color themes}
+\begin{itemize}
+\item \option{classic}: blue/red backbones and yellow ribs.
+\item \option{modern}: blue/red backbones and green/magenta rib halves.
+\item \option{print}: black and gray palette for monochrome documents.
+\item \option{shadow}: pale gray palette, used internally by the shadow layer.
+\end{itemize}
+The default individual DNA colors are not identical to any complete preset. For a reproducible preset, specify \texttt{theme=classic} or another theme. Since themes assign individual color keys, subsequent color settings can customize the preset.
+
+\section{Commands}
+\subsection{User commands}
+\begin{description}
+\item[\texttt{\textbackslash Funnum}] Register the selected page-number graphic on every page and suppress ordinary page headers and footers. Optional syntax: \verb|\Funnum[<keys>]|.
+\item[\texttt{\textbackslash Funnumsetup\{<keys>\}}] Change package settings. Example: \verb|\Funnumsetup{style=dna,shadow=true}|.
+\item[\texttt{\textbackslash FunnumPos[<keys>]\{<label>\}}] Place one graphic at the configured page corner. Example: \verb|\FunnumPos[style=dna]{12}|. The Bohr renderer still determines electron count from the page counter.
+\end{description}
+
+\subsection{Advanced/internal commands}
+These are implementation interfaces and may change between releases:
+\begin{itemize}
+\item \verb|\FunnumRender{<label>}| dispatches to the active style.
+\item \verb|\FunnumRenderBohr[<keys>]{<label>}| renders the atom.
+\item \verb|\AufbauFill{<electron count>}| calculates shell populations.
+\item \verb|\ApplyAufbauExceptions| adjusts selected electron configurations.
+\item \verb|\PlaceElectrons[<keys>]{<angle>}{<radius>}{<count>}| draws electron markers.
+\item \verb|\FunnumRenderDNA[<keys>]{<label>}| renders DNA with optional shadow.
+\item \verb|\FunnumDNA[<keys>]{<label>}| draws the progress-dependent helix.
+\item \verb|\FunnumStrand[<keys>]{<color>}{<phase>}{<extent>}| draws a backbone.
+\item \verb|\FunnumRibs[<keys>]{<extent A>}{<extent B>}| draws base-pair ribs.
+\end{itemize}
+
+\section{Progress and Page Labels}
+The DNA style calculates the displayed fraction as the current page counter divided by the last page reference, with the result constrained to the interval from zero to one. The last-page reference is read from the auxiliary file; compile at least twice after changes to the document length. On an initial run without a resolved last-page reference, progress may be inaccurate. The \texttt{full render} and \texttt{pages} option bypasses progress clipping.
+
+The central label is passed as \verb|\thepage| by the automatic page hook, so alternate printed page-number formats can be shown in the center. However, the Bohr electron configuration and DNA progress are calculated from the numeric page counter, not the formatted label. Very high page numbers may exceed the scope of the Bohr element list and electron configuration model.
+
+\section{Examples}
+\subsection{Monochrome DNA with progress shadow}
+\begin{verbatim}
+\usepackage[style=dna,auto=true,theme=print,
+            shadow=true,shade=true]{funnum}
+\end{verbatim}
+\subsection{Bohr numbering with element symbols}
+\begin{verbatim}
+\usepackage[style=bohr,auto=true,disp name=true,
+            empty shells=1,filled color=black]{funnum}
+\end{verbatim}
+\subsection{Changing settings within a document}
+\begin{verbatim}
+\Funnumsetup{theme=modern,shadow=true}
+\end{verbatim}
+Settings changed during document processing affect subsequent page overlays; for exact page-by-page control, be mindful of LaTeX's asynchronous shipout.
+
+\section{Future Development}
+Planned work includes a titration flask, a spiral galaxy, further themes, and continued refinement of the style interface. The \texttt{flask} and \texttt{galaxy} names are not currently working style selections.
+\end{document}
