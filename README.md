@@ -23,7 +23,7 @@ Second page.
 \end{document}
 ```
 
-For Bohr numbering, use `\usepackage[style=bohr,auto=true]{funnum}`.
+For Bohr numbering, use `\usepackage[auto=true]{funnum}`.
 Alternatively, load the package without `auto=true` and call `\Funnum`
 in the document. Compile at least twice for DNA progress to resolve the
 final page number.
