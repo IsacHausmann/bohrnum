@@ -40,7 +40,7 @@ Keep the following files together in a directory searched by TeX:
 
 Load only `funnum`; the other `.sty` files are internal modules.
 Dependencies: LaTeX2e, TikZ/PGF (including the `calc` library), `calc`,
-`xparse`, `everypage-1x`, `lastpage`, `refcount`, and `xcolor`.
+`xparse`, `everypage-1x`, `lastpage` and `refcount`.
 
 ## Configuration and commands
 
